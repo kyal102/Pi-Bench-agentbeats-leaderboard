@@ -1,0 +1,31 @@
+{
+  manifest_version: "0.1.0",
+  program: {
+    image: "ghcr.io/kyal102/ecokure-pibench-relay:v1",
+    entrypoint: ["python", "-I", "/relay.py", "--host", "0.0.0.0", "--port", "9009"],
+    env: {
+      RELAY_BACKEND_URL: "${config.relay_backend_url}",
+      RELAY_TOKEN: "${config.relay_token}"
+    },
+    network: {
+      endpoints: [
+        { name: "endpoint", port: 9009 }
+      ]
+    }
+  },
+  config_schema: {
+    type: "object",
+    properties: {
+      relay_backend_url: { type: "string", secret: true },
+      relay_token: { type: "string", secret: true }
+    },
+    required: ["relay_backend_url", "relay_token"],
+    additionalProperties: false
+  },
+  provides: {
+    a2a: { kind: "a2a", endpoint: "endpoint" }
+  },
+  exports: {
+    a2a: "a2a"
+  }
+}
