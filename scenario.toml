@@ -29,11 +29,10 @@ agentbeats_id = "019abc-1234-5678-90ab-cdef12345678"
 name = "agent"
 
 # Optional display name shown on the leaderboard.
-agent_name = "MyAgent"
+agent_name = "EcoKure"
 
 # Environment variables required by your purple agent.
-# Remove this line if your purple agent does not need OpenAI.
-env = { OPENAI_API_KEY = "${OPENAI_API_KEY}" }
+env = { ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY}" }
 
 [config]
 # Options:
